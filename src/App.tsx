@@ -4,25 +4,25 @@ import { Badge } from './components/ui/badge';
 import { Card, CardContent } from './components/ui/card';
 import { Separator } from './components/ui/separator';
 
-// Import Figma screenshots for Application Flow
-import appLaunch from 'figma:asset/d829ded3440d2e10132cbf7d681054e13b0f10b7.png';
-import onboarding from 'figma:asset/ad9cc5c2ed54e4843622f6b1389f26acb837ccb7.png';
-import moodAssessment from 'figma:asset/d87316c29304d579293c2177631998bcf20bbcb6.png';
-import dashboard from 'figma:asset/611b900dcedc50d480f70e2ca95b43a125d4b6e5.png';
-import taskCapture from 'figma:asset/03ca5f0c1d865efcbef45d3fa007b4d0ce4ed256.png';
-import startFocus from 'figma:asset/39b4048998d70a7156aa2857e313661b9d0608ba.png';
-import visualTimer from 'figma:asset/459a695befeb9b9234629e655dbb8783b06d7042.png';
-import breakTime from 'figma:asset/70ebef4411755a1efb6d53dc98c346ea82ef53bc.png';
-import successCelebration from 'figma:asset/b080c395a4af797e0301c9b2aac9ecdf28e2d49d.png';
-import xpReward from 'figma:asset/c5411928cd0626623fa0cfafdc1fd80d127f6f10.png';
+// Import screenshots using direct paths (not Figma aliases)
+import appLaunch from './assets/d829ded3440d2e10132cbf7d681054e13b0f10b7.png';
+import onboarding from './assets/ad9cc5c2ed54e4843622f6b1389f26acb837ccb7.png';
+import moodAssessment from './assets/d87316c29304d579293c2177631998bcf20bbcb6.png';
+import dashboard from './assets/611b900dcedc50d480f70e2ca95b43a125d4b6e5.png';
+import taskCapture from './assets/03ca5f0c1d865efcbef45d3fa007b4d0ce4ed256.png';
+import startFocus from './assets/39b4048998d70a7156aa2857e313661b9d0608ba.png';
+import visualTimer from './assets/459a695befeb9b9234629e655dbb8783b06d7042.png';
+import breakTime from './assets/70ebef4411755a1efb6d53dc98c346ea82ef53bc.png';
+import successCelebration from './assets/b080c395a4af797e0301c9b2aac9ecdf28e2d49d.png';
+import xpReward from './assets/c5411928cd0626623fa0cfafdc1fd80d127f6f10.png';
 
 // Import UI showcase image
-import uiShowcaseImage from 'figma:asset/a15c471971258e9bf0e4040ffd1e2cd4ff3efba0.png';
+import uiShowcaseImage from './assets/a15c471971258e9bf0e4040ffd1e2cd4ff3efba0.png';
 
 // Import Survey Form images
-import surveyForm1 from 'figma:asset/5c73f1f02e90941b450142df30fde737e910d4e0.png';
-import surveyForm2 from 'figma:asset/8e96ac9803ebf014bf8de9304fb53cc5b0628030.png';
-import surveyForm3 from 'figma:asset/6693889e9e58f2e9dfe927ecfa8dd33e0a470b66.png';
+import surveyForm1 from './assets/5c73f1f02e90941b450142df30fde737e910d4e0.png';
+import surveyForm2 from './assets/8e96ac9803ebf014bf8de9304fb53cc5b0628030.png';
+import surveyForm3 from './assets/6693889e9e58f2e9dfe927ecfa8dd33e0a470b66.png';
 
 export default function App() {
   return (
@@ -454,10 +454,12 @@ export default function App() {
                   {/* Full-Size Image Preview Below on Hover */}
                   <div className="mt-4 ml-20 opacity-0 invisible max-h-0 group-hover:opacity-100 group-hover:visible group-hover:max-h-[1000px] transition-all duration-500 overflow-hidden">
                     <div className="bg-white rounded-2xl shadow-2xl p-6 border-4 border-purple-400 flex flex-col items-center w-fit mx-auto">
-                      <img 
+                      <ImageWithFallback 
                         src={item.image} 
                         alt={item.title}
                         className="w-auto max-h-[80vh] object-contain rounded-xl"
+                        loading="lazy"
+                        decoding="async"
                       />
                       <p className="mt-4 text-lg font-bold text-purple-600">{item.title}</p>
                     </div>
@@ -532,10 +534,12 @@ export default function App() {
           </div>
 
           <div className="rounded-3xl overflow-hidden shadow-2xl border-4 border-white bg-gradient-to-br from-purple-600 via-pink-600 to-blue-600 p-8 flex items-center justify-center">
-            <img 
+            <ImageWithFallback 
               src={uiShowcaseImage}
               alt="ADHD Focus Assistant App - Visual Timer Screen"
               className="w-auto h-[600px] object-contain drop-shadow-2xl"
+              loading="lazy"
+              decoding="async"
             />
           </div>
 
@@ -1195,7 +1199,13 @@ export default function App() {
             <div className="grid md:grid-cols-3 gap-6">
               <Card className="bg-white border-3 border-indigo-300 shadow-xl overflow-hidden">
                 <CardContent className="p-0">
-                  <img src={surveyForm1} alt="Survey Form - Participant 1" className="w-full h-auto" />
+                  <ImageWithFallback
+                    src={surveyForm1}
+                    alt="Survey Form - Participant 1"
+                    className="w-full h-auto"
+                    loading="lazy"
+                    decoding="async"
+                  />
                 </CardContent>
                 <div className="p-4 bg-gradient-to-r from-indigo-50 to-purple-50">
                   <p className="text-center text-sm font-semibold text-indigo-700">Participant: Faheem Kanwal</p>
@@ -1205,7 +1215,13 @@ export default function App() {
 
               <Card className="bg-white border-3 border-purple-300 shadow-xl overflow-hidden">
                 <CardContent className="p-0">
-                  <img src={surveyForm2} alt="Survey Form - Participant 2" className="w-full h-auto" />
+                  <ImageWithFallback
+                    src={surveyForm2}
+                    alt="Survey Form - Participant 2"
+                    className="w-full h-auto"
+                    loading="lazy"
+                    decoding="async"
+                  />
                 </CardContent>
                 <div className="p-4 bg-gradient-to-r from-purple-50 to-pink-50">
                   <p className="text-center text-sm font-semibold text-purple-700">Participant: Madkha Pervaiz</p>
@@ -1215,7 +1231,13 @@ export default function App() {
 
               <Card className="bg-white border-3 border-pink-300 shadow-xl overflow-hidden">
                 <CardContent className="p-0">
-                  <img src={surveyForm3} alt="Survey Form - Participant 3" className="w-full h-auto" />
+                  <ImageWithFallback
+                    src={surveyForm3}
+                    alt="Survey Form - Participant 3"
+                    className="w-full h-auto"
+                    loading="lazy"
+                    decoding="async"
+                  />
                 </CardContent>
                 <div className="p-4 bg-gradient-to-r from-pink-50 to-rose-50">
                   <p className="text-center text-sm font-semibold text-pink-700">Participant: Taiba</p>
