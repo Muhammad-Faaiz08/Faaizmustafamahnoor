@@ -4,7 +4,7 @@ import { Badge } from './components/ui/badge';
 import { Card, CardContent } from './components/ui/card';
 import { Separator } from './components/ui/separator';
 
-// Import Figma screenshots for Application Flow
+// Import screenshots using direct paths (not Figma aliases)
 import appLaunch from './assets/d829ded3440d2e10132cbf7d681054e13b0f10b7.png';
 import onboarding from './assets/ad9cc5c2ed54e4843622f6b1389f26acb837ccb7.png';
 import moodAssessment from './assets/d87316c29304d579293c2177631998bcf20bbcb6.png';
