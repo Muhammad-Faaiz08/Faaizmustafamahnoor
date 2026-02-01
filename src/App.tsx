@@ -454,10 +454,12 @@ export default function App() {
                   {/* Full-Size Image Preview Below on Hover */}
                   <div className="mt-4 ml-20 opacity-0 invisible max-h-0 group-hover:opacity-100 group-hover:visible group-hover:max-h-[1000px] transition-all duration-500 overflow-hidden">
                     <div className="bg-white rounded-2xl shadow-2xl p-6 border-4 border-purple-400 flex flex-col items-center w-fit mx-auto">
-                      <img 
+                      <ImageWithFallback 
                         src={item.image} 
                         alt={item.title}
                         className="w-auto max-h-[80vh] object-contain rounded-xl"
+                        loading="lazy"
+                        decoding="async"
                       />
                       <p className="mt-4 text-lg font-bold text-purple-600">{item.title}</p>
                     </div>
@@ -532,10 +534,12 @@ export default function App() {
           </div>
 
           <div className="rounded-3xl overflow-hidden shadow-2xl border-4 border-white bg-gradient-to-br from-purple-600 via-pink-600 to-blue-600 p-8 flex items-center justify-center">
-            <img 
+            <ImageWithFallback 
               src={uiShowcaseImage}
               alt="ADHD Focus Assistant App - Visual Timer Screen"
               className="w-auto h-[600px] object-contain drop-shadow-2xl"
+              loading="lazy"
+              decoding="async"
             />
           </div>
 
@@ -1195,7 +1199,13 @@ export default function App() {
             <div className="grid md:grid-cols-3 gap-6">
               <Card className="bg-white border-3 border-indigo-300 shadow-xl overflow-hidden">
                 <CardContent className="p-0">
-                  <img src={surveyForm1} alt="Survey Form - Participant 1" className="w-full h-auto" />
+                  <ImageWithFallback
+                    src={surveyForm1}
+                    alt="Survey Form - Participant 1"
+                    className="w-full h-auto"
+                    loading="lazy"
+                    decoding="async"
+                  />
                 </CardContent>
                 <div className="p-4 bg-gradient-to-r from-indigo-50 to-purple-50">
                   <p className="text-center text-sm font-semibold text-indigo-700">Participant: Faheem Kanwal</p>
@@ -1205,7 +1215,13 @@ export default function App() {
 
               <Card className="bg-white border-3 border-purple-300 shadow-xl overflow-hidden">
                 <CardContent className="p-0">
-                  <img src={surveyForm2} alt="Survey Form - Participant 2" className="w-full h-auto" />
+                  <ImageWithFallback
+                    src={surveyForm2}
+                    alt="Survey Form - Participant 2"
+                    className="w-full h-auto"
+                    loading="lazy"
+                    decoding="async"
+                  />
                 </CardContent>
                 <div className="p-4 bg-gradient-to-r from-purple-50 to-pink-50">
                   <p className="text-center text-sm font-semibold text-purple-700">Participant: Madkha Pervaiz</p>
@@ -1215,7 +1231,13 @@ export default function App() {
 
               <Card className="bg-white border-3 border-pink-300 shadow-xl overflow-hidden">
                 <CardContent className="p-0">
-                  <img src={surveyForm3} alt="Survey Form - Participant 3" className="w-full h-auto" />
+                  <ImageWithFallback
+                    src={surveyForm3}
+                    alt="Survey Form - Participant 3"
+                    className="w-full h-auto"
+                    loading="lazy"
+                    decoding="async"
+                  />
                 </CardContent>
                 <div className="p-4 bg-gradient-to-r from-pink-50 to-rose-50">
                   <p className="text-center text-sm font-semibold text-pink-700">Participant: Taiba</p>
